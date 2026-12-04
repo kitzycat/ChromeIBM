@@ -13,7 +13,7 @@ Manual DLL mapping and native Chrome automation for Windows x64
 
 ## What it does
 
-- Manually maps DLLs into other processes.
+- Manually maps DLLs into chrome (or other) processes.
 - Runs inside Chrome to read and edit web pages: DOM, CSS, canvas, script, input.
 - Fully internal.
 
