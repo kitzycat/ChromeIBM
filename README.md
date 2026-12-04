@@ -5,7 +5,7 @@
 Manual DLL mapping and native Chrome automation for Windows x64
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
+[![Build](https://github.com/kitzycat/ChromeIBM/actions/workflows/build.yml/badge.svg)](https://github.com/kitzycat/ChromeIBM/actions/workflows/build.yml)
 ![C++](https://img.shields.io/badge/C%2B%2B-23-00599C)
 ![Chrome](https://img.shields.io/badge/Chrome-158.0.8127-4285F4?logo=googlechrome&logoColor=white)
 
@@ -22,7 +22,7 @@ Manual DLL mapping and native Chrome automation for Windows x64
 | File | Size | Use |
 |---|---|---|
 | `ibm-inject.exe` | 7 KB | Manual mapper |
-| `dom-session.dll` | 38 KB | Chrome toolkit |
+| `dom-session.dll` | 37 KB | chrometools |
 | `domctl.exe` | 7 KB | Command-line client |
 
 All binaries import `kernel32.dll` only.
@@ -41,7 +41,7 @@ Output: `build/release/`.
 ## Manual mapping
 
 ```powershell
-.\build\release\ibm-inject.exe <process.exe | pid> <payload.dll>
+.\build\release\ibm-inject.exe <process.exe | pid> <module.dll>
 ```
 
 - Targets must be x64.
@@ -62,19 +62,19 @@ ibm::mem::patch(hit, saved, sizeof(saved));
 ```
 
 ```cmake
-add_subdirectory(ibmBase)
-ibm_add_payload(my_payload src/dllmain.cpp)
+add_subdirectory(ChromeIBM)
+ibm_add_module(my_module src/dllmain.cpp)
 ibm_add_executable(my_tool src/main.cpp)
 ```
 
-Set `IBM_BUILD_INJECTOR` or `IBM_BUILD_TOOLKIT` to `OFF` to skip.
+Set `IBM_BUILD_INJECTOR` or `IBM_BUILD_CHROMETOOLS` to `OFF` to skip.
 
 ### Dependencies
-This does not rely on standard CRT or any dependencies :)
+The bundled binaries use a small custom runtime and do not require the standard CRT.
 
 ## Chrome Usage
 
-Inject `dom-session.dll` into chrome.
+Inject `dom-session.dll` into the Chrome browser process.
 
 ```powershell
 .\build\release\ibm-inject.exe <browser-pid> .\build\release\dom-session.dll
@@ -115,7 +115,7 @@ From C++, fill in an `ibm::dom::packet` and call `ibm::dom::client{browser_pid}.
 Adding a Chrome build requires its PDB:
 
 ```powershell
-python toolkit/chrome_dom_gen.py 'C:\path\to\chrome.dll' 'C:\path\to\chrome.dll.pdb' toolkit/chrome_dom_data.hpp
+python chrometools/chrome_dom_gen.py 'C:\path\to\chrome.dll' 'C:\path\to\chrome.dll.pdb' chrometools/chrome_dom_data.hpp
 ```
 
 ## Todo
@@ -123,7 +123,7 @@ python toolkit/chrome_dom_gen.py 'C:\path\to\chrome.dll' 'C:\path\to\chrome.dll.
 - Signatures will be added in a future commit.
 - You can only run one command at a time, multiple will be supported later.
 
-For use on software you own or are authorized to modify. (or educational use or something :D)
+For use on software you own or are authorized to modify.
 
 ## License
 

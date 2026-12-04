@@ -1,0 +1,338 @@
+{
+  "v8::internal::HandleScopeData": {
+    "size": 24,
+    "members": {
+      "next": 0,
+      "limit": 8,
+      "level": 16,
+      "sealed_level": 20
+    }
+  },
+  "v8::HandleScope": {
+    "size": 24,
+    "members": {
+      "isolate_": 0,
+      "prev_next_": 8,
+      "prev_limit_": 16
+    }
+  },
+  "blink::ExceptionState": {
+    "size": 40,
+    "members": {
+      "context_": 0,
+      "isolate_": 24,
+      "had_exception_": 32,
+      "swallow_all_exceptions_": 33
+    }
+  },
+  "v8::TryCatch": {
+    "size": 48,
+    "members": {
+      "i_isolate_": 0,
+      "next_": 8,
+      "exception_": 16,
+      "message_obj_": 24,
+      "js_stack_comparable_address_": 32,
+      "flags_": 40
+    }
+  },
+  "v8::internal::Isolate": {
+    "size": 74256,
+    "bases": [
+      0
+    ],
+    "members": {
+      "isolate_data_": 0
+    }
+  },
+  "v8::internal::IsolateData": {
+    "size": 64656,
+    "members": {
+      "handle_scope_data_": 552
+    }
+  },
+  "blink::WebURL": {
+    "size": 96,
+    "members": {
+      "string_": 0,
+      "parsed_": 8,
+      "is_valid_": 88
+    }
+  },
+  "blink::WebElement": {
+    "size": 40,
+    "bases": [
+      0
+    ]
+  },
+  "blink::WebDocument": {
+    "size": 40,
+    "bases": [
+      0
+    ]
+  },
+  "base::TaskRunner": {
+    "size": 16,
+    "bases": [
+      8
+    ]
+  },
+  "base::internal::BindStateBase": {
+    "size": 32,
+    "bases": [
+      0
+    ],
+    "members": {
+      "polymorphic_invoke_": 8,
+      "destructor_": 16,
+      "query_cancellation_traits_": 24
+    }
+  },
+  "blink::WebNode": {
+    "size": 40,
+    "members": {
+      "private_": 8
+    }
+  },
+  "blink::CanvasRenderingContext2D": {
+    "size": 1760,
+    "bases": [
+      0,
+      16,
+      1608,
+      1616
+    ],
+    "members": {
+      "filter_operations_": 1624,
+      "fonts_resolved_using_current_style_": 1640,
+      "should_prune_local_font_cache_": 1664,
+      "font_lru_list_": 1672,
+      "hibernation_handler_": 1728,
+      "did_fail_to_create_backing_": 1736,
+      "needs_context_lost_event_": 1737,
+      "last_recording_": 1744
+    }
+  },
+  "blink::CanvasContextCreationAttributesCore": {
+    "size": 192,
+    "members": {
+      "alpha": 8,
+      "antialias": 9,
+      "color_space": 12,
+      "hdr_metadata": 16,
+      "depth": 160,
+      "fail_if_major_performance_caveat": 161,
+      "desynchronized": 162,
+      "desynchronized_specified": 163,
+      "pixel_format": 164,
+      "premultiplied_alpha": 168,
+      "preserve_drawing_buffer": 169,
+      "power_preference": 172,
+      "stencil": 176,
+      "will_read_frequently": 180,
+      "xr_compatible": 184
+    }
+  },
+  "blink::BaseRenderingContext2D": {
+    "size": 1592,
+    "bases": [
+      0,
+      248,
+      880,
+      888,
+      912,
+      920
+    ],
+    "members": {
+      "dispatch_context_lost_event_timer_": 928,
+      "dispatch_context_restored_event_timer_": 1048,
+      "try_restore_context_event_timer_": 1168,
+      "try_restore_context_attempt_count_": 1288,
+      "context_restorable_": 1292,
+      "color_params_": 1296,
+      "shared_image_provider_": 1456,
+      "surface_": 1464,
+      "canvas_image_provider_": 1472,
+      "context_provider_wrapper_": 1480,
+      "sw_snapshot_paint_image_id_": 1496,
+      "sw_snapshot_paint_image_content_id_": 1504,
+      "sw_snapshot_sk_image_id_": 1512,
+      "recorder_": 1520,
+      "clear_frame_": 1528,
+      "max_recorded_op_bytes_": 1536,
+      "max_pinned_image_bytes_": 1544,
+      "num_readbacks_performed_": 1552,
+      "read_count_": 1556,
+      "on_restore_failed_callback_for_testing_": 1560,
+      "animated_image_frame_index_maps_": 1568
+    }
+  },
+  "blink::CanvasPath": {
+    "size": 536,
+    "bases": [
+      0
+    ],
+    "members": {
+      "is_transform_invertible_": 8,
+      "line_builder_": 12,
+      "arc_builder_": 32,
+      "path_builder_": 64
+    }
+  },
+  "blink::Canvas2DRecorderContext": {
+    "size": 632,
+    "bases": [
+      0
+    ],
+    "members": {
+      "state_stack_": 536,
+      "max_state_stack_depth_": 552,
+      "layer_count_": 556,
+      "clip_antialiasing_": 560,
+      "effective_zoom_": 564,
+      "context_lost_mode_": 568,
+      "origin_tainted_by_content_": 572,
+      "path2d_use_paint_cache_": 576,
+      "color_scheme_": 580,
+      "color_cache_": 584
+    }
+  },
+  "blink::WebMouseEvent": {
+    "size": 168,
+    "members": {
+      "click_count": 160,
+      "menu_source_type": 164
+    },
+    "bases": [
+      0,
+      88
+    ]
+  },
+  "blink::WebInputEvent": {
+    "size": 88,
+    "members": {
+      "frame_scale_": 8,
+      "frame_translate_": 12,
+      "time_stamp_": 24,
+      "queued_time_stamp_": 32,
+      "type_": 40,
+      "type_range_min_": 44,
+      "type_range_max_": 48,
+      "modifiers_": 52,
+      "event_latency_metadata_": 56,
+      "prevent_counting_as_interaction_": 80
+    },
+    "bases": []
+  },
+  "blink::WebPointerProperties": {
+    "size": 72,
+    "members": {
+      "id": 0,
+      "force": 4,
+      "tilt_x": 8,
+      "tilt_y": 16,
+      "tangential_pressure": 24,
+      "twist": 28,
+      "button": 32,
+      "pointer_type": 36,
+      "movement_x": 40,
+      "movement_y": 44,
+      "is_raw_movement_event": 48,
+      "device_id": 52,
+      "position_in_widget_": 56,
+      "position_in_screen_": 64
+    },
+    "bases": []
+  },
+  "blink::WebMouseWheelEvent": {
+    "size": 216,
+    "members": {
+      "delta_x": 168,
+      "delta_y": 172,
+      "wheel_ticks_x": 176,
+      "wheel_ticks_y": 180,
+      "acceleration_ratio_x": 184,
+      "acceleration_ratio_y": 188,
+      "phase": 192,
+      "momentum_phase": 196,
+      "rails_mode": 200,
+      "dispatch_type": 204,
+      "event_action": 208,
+      "has_synthetic_phase": 212,
+      "delta_units": 213
+    },
+    "bases": [
+      0
+    ]
+  },
+  "blink::WebKeyboardEvent": {
+    "size": 128,
+    "members": {
+      "windows_key_code": 88,
+      "native_key_code": 92,
+      "dom_code": 96,
+      "dom_key": 100,
+      "is_system_key": 104,
+      "is_browser_shortcut": 105,
+      "text": 106,
+      "unmodified_text": 114
+    },
+    "bases": [
+      0
+    ]
+  },
+  "viz::FrameSinkId": {
+    "size": 8,
+    "members": {
+      "client_id_": 0,
+      "sink_id_": 4
+    },
+    "bases": []
+  },
+  "input::NativeWebKeyboardEvent": {
+    "size": 144,
+    "members": {
+      "os_event": 128,
+      "skip_if_unhandled": 136
+    },
+    "bases": [
+      0
+    ]
+  },
+  "ui::Event": {
+    "size": 176,
+    "members": {
+      "type_": 8,
+      "time_stamp_": 16,
+      "latency_": 24,
+      "flags_": 80,
+      "native_event_": 88,
+      "cancelable_": 136,
+      "target_": 144,
+      "phase_": 152,
+      "result_": 156,
+      "source_device_id_": 160,
+      "properties_": 168
+    },
+    "bases": []
+  },
+  "ui::KeyEvent": {
+    "size": 192,
+    "members": {
+      "key_code_": 176,
+      "code_": 180,
+      "is_char_": 184,
+      "key_": 188
+    },
+    "bases": [
+      0
+    ]
+  },
+  "blink::WebHitTestResult": {
+    "size": 32,
+    "members": {
+      "private_": 0
+    },
+    "bases": []
+  }
+}
