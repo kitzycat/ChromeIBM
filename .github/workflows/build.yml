@@ -60,3 +60,54 @@ jobs:
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} --parallel
+
+      - name: Package binaries
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Compress-Archive -LiteralPath @(
+            "build/${{ matrix.preset }}/ibm-inject.exe",
+            "build/${{ matrix.preset }}/dom-session.dll",
+            "build/${{ matrix.preset }}/domctl.exe",
+            'LICENSE',
+            'README.md'
+          ) -DestinationPath "dist/ChromeIBM-windows-x64-${{ matrix.preset }}.zip" -Force
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChromeIBM-windows-x64-${{ matrix.preset }}
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Publish release
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download binaries
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ChromeIBM-windows-x64-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: build-${{ github.run_number }}
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/*.zip --clobber
+          else
+            gh release create "$RELEASE_TAG" dist/*.zip \
+              --target "$BUILD_SHA" \
+              --title "$RELEASE_TAG" \
+              --notes ""
+          fi
